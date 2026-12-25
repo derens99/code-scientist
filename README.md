@@ -2,9 +2,21 @@
 
 Code Scientist is a local research engine inspired by the AI co-scientist paper. It generates, reviews, ranks, evolves, and reports testable hypotheses for improving AI coding agents, LLM workflows, prompts, memory, tool use, and evaluation design.
 
-The default MVP path is offline and deterministic. It does not autonomously rewrite source code, deploy changes, or claim measured improvement without benchmark evidence.
+## What happened in a controlled comparison?
 
-The run state mirrors the paper's control loop with a parsed research plan configuration, paper-seeded evidence, generated and evolved hypotheses, structured reviews, Elo tournament matches, proximity graph edges, meta-reviews, and context-memory snapshots for scheduler/progress state.
+We tested the research loop against a best-of-N baseline with the same call
+budget. Three blinded model reviewers preferred the baseline in all nine
+judgments. The baseline passed 19 of 24 coding trials and Code Scientist
+passed 17. Only two pairs differed, below the three required for a verdict
+on coding performance.
+
+The overall hypothesis was refuted under the registered rule. The coding
+result alone was inconclusive. This was a local benchmark with model reviewers.
+It does not establish how human reviewers would respond.
+
+[Read the result](studies/2026-07-equal-budget/artifacts/final-report.md) ·
+[Inspect the protocol](studies/2026-07-equal-budget/protocol.md) ·
+[Browse the evidence](studies/2026-07-equal-budget/artifacts/)
 
 ## Quickstart
 
@@ -372,7 +384,7 @@ uv run code-scientist run "Find testable ideas to improve LLM coding agents" --p
 ```bash
 uv sync                  # install the engine and dev dependencies
 uv run pytest -q         # Python test suite
-uvx ruff check src tests # lint
+uvx ruff@0.15.20 check src tests # lint
 
 cd web
 npm install
