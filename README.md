@@ -384,7 +384,7 @@ uv run code-scientist run "Find testable ideas to improve LLM coding agents" --p
 ```bash
 uv sync                  # install the engine and dev dependencies
 uv run pytest -q         # Python test suite
-uvx ruff check src tests # lint
+uvx ruff@0.15.20 check src tests # lint
 
 cd web
 npm install

@@ -9,7 +9,8 @@ Python dependencies and commands use `uv`:
 ```bash
 uv sync --locked
 uv run pytest -q
-uvx ruff check src tests
+# Use the same Ruff release as CI for reproducible lint rules.
+uvx ruff@0.15.20 check src tests
 uv build
 ```
 
